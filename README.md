@@ -14,11 +14,11 @@ This repository shows how the core test design techniques of the **ISTQB Certifi
 
 The code is written in **100% classic imperative style**: no lambdas, no functional interfaces, and explicit `if/else` control flow. That way the focus stays on the testing techniques, not on language features.
 
-Tag [`v1.0.0`](https://github.com/topchiyski/istqb-hello-world/tree/v1.0.0) is the version that was current when the article was published. The article was updated since; `main` is the version it describes now.
+Tag [`v1.0.0`](https://github.com/topchiyski/istqb-hello-world/tree/v1.0.0) is the version that was current when the article was published. The article was updated since; `main` also has small fixes made later.
 
 ## Start here
 
-- **Java 21 (LTS)**: a JDK, not just a JRE. Check with `java -version` and make sure `JAVA_HOME` points to it.
+- **JDK 21 or newer**, not just a JRE; CI runs the tests on 21 and 25. Check with `java -version` and make sure `JAVA_HOME` points to it.
 
 That's it. You do **not** need to install Maven. The project ships with the [Maven Wrapper](https://maven.apache.org/tools/wrapper/), which downloads the correct Maven version automatically on first run.
 
@@ -40,7 +40,7 @@ Windows (PowerShell):
 .\mvnw.cmd clean verify
 ```
 
-Expected result: `Tests run: 12, Failures: 0, Errors: 0, Skipped: 0`, `All coverage checks have been met.` and `BUILD SUCCESS`.
+Expected result: `Tests run: 13, Failures: 0, Errors: 0, Skipped: 0`, `All coverage checks have been met.` and `BUILD SUCCESS`.
 
 `verify` runs the tests and then the coverage gate. To run only the tests, use `clean test` instead.
 
@@ -84,11 +84,11 @@ Each test in [`HelloWorldTest.java`](src/test/java/com/topchiyski/helloworld/Hel
 | **Black-Box** | Decision Table Testing | `testDecisionTableRules()` | All 4 combinations of `isFormal` and `isShouting` via TestNG `@DataProvider` |
 | **Black-Box** | State Transition Testing | `testStateTransitions()`<br>`testStateSelfTransitions()` | Every valid transition (`ON -> OFF`, `OFF -> ON`, `ON -> ON`, `OFF -> OFF`) and blocked actions in the `OFF` state |
 | **White-Box** | Statement & Branch Coverage | `testFullBranchAndStatementCoverage()` | Every statement and `if/else` branch in `greetWithStyle()`; [JaCoCo](https://www.jacoco.org/jacoco/) measures 100% line and branch coverage of `HelloWorld` for the whole suite and fails the build below it |
-| **Experience-Based** | Error Guessing | `testErrorGuessingWhitespaceAndPadding()` | Padded whitespace (`"   Alice   "`) and trimming before length validation |
+| **Experience-Based** | Error Guessing | `testErrorGuessingWhitespaceAndPadding()`<br>`testErrorGuessingShoutingOnTurkishComputer()` | Padded whitespace (`"   Alice   "`), trimming before length validation, and the same capitals on a computer set to Turkish |
 
 ## How it is tested
 
-Every push to `main` and every pull request runs the tests and the coverage gate on Linux and Windows. The build fails below 100% line and branch coverage of `HelloWorld`.
+Every push to `main` and every pull request runs the tests and the coverage gate on Linux and Windows, with JDK 21 and 25. The build fails below 100% line and branch coverage of `HelloWorld`.
 
 After `verify`, open `target/site/jacoco/index.html` to see line and branch coverage of `HelloWorld`, line by line.
 

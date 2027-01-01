@@ -1,5 +1,7 @@
 package com.topchiyski.helloworld;
 
+import java.util.Locale;
+
 /**
  * A beginner-friendly, testable "Hello, World!" class designed to demonstrate
  * ISTQB Foundation Level testing techniques using classic imperative Java.
@@ -60,7 +62,8 @@ public class HelloWorld {
         String message = prefix + ", " + cleanName + punctuation;
 
         if (isShouting) {
-            return message.toUpperCase();
+            // Locale.ROOT: the same capitals on every computer, whatever language it is set to
+            return message.toUpperCase(Locale.ROOT);
         } else {
             return message;
         }

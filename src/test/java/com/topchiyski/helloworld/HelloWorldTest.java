@@ -4,6 +4,8 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import java.util.Locale;
+
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
@@ -284,5 +286,25 @@ public class HelloWorldTest {
         // Common mistake 2: Checking max length BEFORE stripping spaces (20 'A's + 4 spaces = 24 raw chars)
         String paddedMaxName = "  " + "A".repeat(20) + "  ";
         assertEquals(helloWorld.greet(paddedMaxName), "Hello, " + "A".repeat(20) + ".");
+    }
+
+    /**
+     * Applies <b>Error Guessing</b> to a bug that hides on most computers.
+     *
+     * <p><b>How Error Guessing is applied to Hello World:</b>
+     * {@code toUpperCase()} without a locale follows the language of the computer it runs on.
+     * Turkish has two letters "i", one with a dot and one without, so on a computer set to Turkish
+     * the capital of "i" keeps its dot and a shouted "Mimi" comes out wrong. This test switches
+     * the language to Turkish, shouts, and puts the old language back.
+     */
+    @Test
+    public void testErrorGuessingShoutingOnTurkishComputer() {
+        Locale originalLocale = Locale.getDefault();
+        try {
+            Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+            assertEquals(helloWorld.greetWithStyle("Mimi", false, true), "HELLO, MIMI!");
+        } finally {
+            Locale.setDefault(originalLocale);
+        }
     }
 }
