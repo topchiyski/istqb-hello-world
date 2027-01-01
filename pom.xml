@@ -8,6 +8,21 @@
     <artifactId>istqb-hello-world</artifactId>
     <version>1.0.0</version>
 
+    <name>Testing "Hello, World!"</name>
+    <description>
+        Companion code for the LinkedIn article "ISTQB Is Dead Weight Until You Code It":
+        https://www.linkedin.com/pulse/istqb-dead-weight-until-you-code-stoyan-topchiyski-irtpf
+    </description>
+    <url>https://github.com/topchiyski/istqb-hello-world</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
