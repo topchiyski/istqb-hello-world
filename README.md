@@ -4,15 +4,13 @@
 
 [![CI](https://github.com/topchiyski/istqb-hello-world/actions/workflows/ci.yml/badge.svg)](https://github.com/topchiyski/istqb-hello-world/actions/workflows/ci.yml)
 
+This is the code behind my LinkedIn article [ISTQB Is Dead Weight Until You Code It](https://www.linkedin.com/pulse/istqb-dead-weight-until-you-code-stoyan-topchiyski-irtpf).
+
 > Every developer writes `"Hello, World!"` on day one. Almost no one learns how to test it on day two.
 
 ## About This Repository
 
-This is a **companion repository** to my LinkedIn article:
-
-📄 **[ISTQB Is Dead Weight Until You Code It](https://www.linkedin.com/pulse/istqb-dead-weight-until-you-code-stoyan-topchiyski-irtpf)**
-
-It shows how every core software testing technique from the **ISTQB Certified Tester Foundation Level (CTFL v4.0)** syllabus applies to a beginner-friendly `"Hello, World!"` program in **Java** using **TestNG**.
+This repository shows how every core software testing technique from the **ISTQB Certified Tester Foundation Level (CTFL v4.0)** syllabus applies to a beginner-friendly `"Hello, World!"` program in **Java** using **TestNG**.
 
 The code is written in **100% classic imperative style**: no lambdas, no functional interfaces, and explicit `if/else` control flow. That way the focus stays on the testing techniques, not on language features.
 
@@ -23,7 +21,7 @@ The code is written in **100% classic imperative style**: no lambdas, no functio
 - [Business Rules Under Test](#business-rules-under-test)
 - [ISTQB Traceability Matrix](#istqb-traceability-matrix)
 - [Getting Started](#getting-started)
-- [Contact & Questions](#contact--questions)
+- [About the author](#about-the-author)
 - [License](#license)
 
 ## Project Structure
@@ -106,11 +104,19 @@ After `verify`, open `target/site/jacoco/index.html` to see line and branch cove
 
 The Maven Surefire plugin finds and runs the TestNG tests automatically (on the JUnit Platform since Surefire 3.6), so no `testng.xml` suite file is needed.
 
-## Contact & Questions
+## About the author
 
-Have a question, feedback, or an idea for another technique to cover? Reach out to me on LinkedIn:
+I'm **Stoyan Topchiyski**, a test automation engineer and the creator of [**Kalinka**](https://github.com/topchiyski/kalinka), a free, open source place to learn testing.
 
-👉 **[Stoyan Topchiyski on LinkedIn](https://www.linkedin.com/in/stoyan-topchiyski/)**
+Questions, ideas, or something I got wrong? Write to me on [LinkedIn](https://www.linkedin.com/in/stoyan-topchiyski/). All my work and all my accounts are on [my GitHub page](https://github.com/topchiyski).
+
+**More of my repositories**
+
+<p>
+  <a href="https://github.com/topchiyski/playwright-maistor"><img src="https://raw.githubusercontent.com/topchiyski/playwright-maistor/main/docs/assets/maistor-banner.svg" width="32%" alt="playwright maistor"></a>
+  <a href="https://github.com/topchiyski/java-httpclient"><img src="https://raw.githubusercontent.com/topchiyski/java-httpclient/main/docs/assets/java-httpclient-banner.svg" width="32%" alt="built-in httpclient"></a>
+  <a href="https://github.com/topchiyski/var-good-bad-ugly"><img src="https://raw.githubusercontent.com/topchiyski/var-good-bad-ugly/main/docs/assets/var-good-bad-ugly-banner.svg" width="32%" alt="var: good, bad, ugly"></a>
+</p>
 
 ## License
 
