@@ -18,7 +18,7 @@ Tag [`v1.0.0`](https://github.com/topchiyski/istqb-hello-world/tree/v1.0.0) is t
 
 ## Start here
 
-- **JDK 21 or newer**, not just a JRE; CI runs the tests on 21 and 25. Check with `java -version` and make sure `JAVA_HOME` points to it.
+- **JDK 25**, the latest long-term support (LTS) release, not just a JRE. This project is built and tested on JDK 25 only and moves on with the next LTS release. Check with `java -version` and make sure `JAVA_HOME` points to it.
 
 That's it. You do **not** need to install Maven. The project ships with the [Maven Wrapper](https://maven.apache.org/tools/wrapper/), which downloads the correct Maven version automatically on first run.
 
@@ -88,7 +88,7 @@ Each test in [`HelloWorldTest.java`](src/test/java/com/topchiyski/helloworld/Hel
 
 ## How it is tested
 
-Every push to `main` and every pull request runs the tests and the coverage gate on Linux and Windows, with JDK 21 and 25. The build fails below 100% line and branch coverage of `HelloWorld`.
+Every push to `main` and every pull request runs the tests and the coverage gate on Linux and Windows, with JDK 25. The build fails below 100% line and branch coverage of `HelloWorld`.
 
 After `verify`, open `target/site/jacoco/index.html` to see line and branch coverage of `HelloWorld`, line by line.
 
