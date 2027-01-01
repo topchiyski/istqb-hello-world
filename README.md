@@ -4,75 +4,23 @@
 
 [![CI](https://github.com/topchiyski/istqb-hello-world/actions/workflows/ci.yml/badge.svg)](https://github.com/topchiyski/istqb-hello-world/actions/workflows/ci.yml)
 
-This is the code behind my LinkedIn article [ISTQB Is Dead Weight Until You Code It](https://www.linkedin.com/pulse/istqb-dead-weight-until-you-code-stoyan-topchiyski-irtpf).
+**Six ISTQB CTFL test techniques applied to a Java "Hello, World!" with TestNG.**
 
 > Every developer writes `"Hello, World!"` on day one. Almost no one learns how to test it on day two.
 
-## About This Repository
+This is the code behind my LinkedIn article [ISTQB Is Dead Weight Until You Code It](https://www.linkedin.com/pulse/istqb-dead-weight-until-you-code-stoyan-topchiyski-irtpf).
 
-This repository shows how every core software testing technique from the **ISTQB Certified Tester Foundation Level (CTFL v4.0)** syllabus applies to a beginner-friendly `"Hello, World!"` program in **Java** using **TestNG**.
+This repository shows how the core test design techniques of the **ISTQB Certified Tester Foundation Level (CTFL v4.0)** syllabus apply to a beginner-friendly `"Hello, World!"` program in **Java** using **TestNG**.
 
 The code is written in **100% classic imperative style**: no lambdas, no functional interfaces, and explicit `if/else` control flow. That way the focus stays on the testing techniques, not on language features.
 
-## Table of Contents
+Tag [`v1.0.0`](https://github.com/topchiyski/istqb-hello-world/tree/v1.0.0) is the version that was current when the article was published. The article was updated since; `main` is the version it describes now.
 
-- [About This Repository](#about-this-repository)
-- [Project Structure](#project-structure)
-- [Business Rules Under Test](#business-rules-under-test)
-- [ISTQB Traceability Matrix](#istqb-traceability-matrix)
-- [Getting Started](#getting-started)
-- [About the author](#about-the-author)
-- [License](#license)
-
-## Project Structure
-
-```text
-.
-├── .github/                         # CI workflow and Dependabot configuration
-├── .mvn/wrapper/                    # Maven Wrapper config (pins the Maven version)
-├── mvnw                             # Maven Wrapper script (macOS / Linux)
-├── mvnw.cmd                         # Maven Wrapper script (Windows)
-├── pom.xml
-└── src
-    ├── main/java/com/topchiyski/helloworld
-    │   └── HelloWorld.java          # System under test
-    └── test/java/com/topchiyski/helloworld
-        └── HelloWorldTest.java      # ISTQB technique-driven tests
-```
-
-## Business Rules Under Test
-
-Defined in [`HelloWorld.java`](src/main/java/com/topchiyski/helloworld/HelloWorld.java):
-
-| # | Rule | Behaviour |
-| :--- | :--- | :--- |
-| 1 | **Default** | If `name` is `null` or blank, greet `"World"`. |
-| 2 | **Length** | A custom name must be **1 to 20 characters** long (after trimming leading/trailing spaces). |
-| 3 | **Style** | `isFormal = true` uses `"Good day"` instead of `"Hello"`.<br>`isShouting = true` converts the greeting to `UPPERCASE` and ends with `"!"` instead of `"."`. |
-| 4 | **State** | The greeter can be turned `ON` or `OFF`. Calling `greet()` while `OFF` throws an `IllegalStateException`. |
-
-## ISTQB Traceability Matrix
-
-Each test in [`HelloWorldTest.java`](src/test/java/com/topchiyski/helloworld/HelloWorldTest.java) maps to a CTFL technique. The syllabus also covers exploratory testing, checklist-based testing and collaboration-based approaches; those happen with people rather than in a unit test, so they are not coded here.
-
-| ISTQB Category | Technique | Test Method(s) | What It Verifies |
-| :--- | :--- | :--- | :--- |
-| **Black-Box** | Equivalence Partitioning (EP) | `testValidEquivalencePartitions()`<br>`testInvalidEquivalencePartition()` | Valid partitions (`null`, blank, normal name) and the invalid partition (>20 chars) |
-| **Black-Box** | Boundary Value Analysis (BVA) | `testValidBoundaryValues()`<br>`testInvalidUpperBoundaryValue()` | Exact edges of the length limit (`0`, `1`, `19`, `20`, and `21` characters) |
-| **Black-Box** | Decision Table Testing | `testDecisionTableRules()` | All 4 combinations of `isFormal` and `isShouting` via TestNG `@DataProvider` |
-| **Black-Box** | State Transition Testing | `testStateTransitions()`<br>`testStateSelfTransitions()` | Every valid transition (`ON -> OFF`, `OFF -> ON`, `ON -> ON`, `OFF -> OFF`) and blocked actions in the `OFF` state |
-| **White-Box** | Statement & Branch Coverage | `testFullBranchAndStatementCoverage()` | Every statement and `if/else` branch in `greetWithStyle()`; [JaCoCo](https://www.jacoco.org/jacoco/) measures 100% line and branch coverage of `HelloWorld` for the whole suite and fails the build below it |
-| **Experience-Based** | Error Guessing | `testErrorGuessingWhitespaceAndPadding()` | Padded whitespace (`"   Alice   "`) and trimming before length validation |
-
-## Getting Started
-
-### Prerequisites
+## Start here
 
 - **Java 21 (LTS)**: a JDK, not just a JRE. Check with `java -version` and make sure `JAVA_HOME` points to it.
 
 That's it. You do **not** need to install Maven. The project ships with the [Maven Wrapper](https://maven.apache.org/tools/wrapper/), which downloads the correct Maven version automatically on first run.
-
-### Run the Tests
 
 macOS / Linux:
 
@@ -98,7 +46,49 @@ Expected result: `Tests run: 12, Failures: 0, Errors: 0, Skipped: 0`, `All cover
 
 > Already have Maven installed? `mvn clean verify` works too.
 
-### Coverage Report
+## What's inside
+
+```text
+.
+├── .github/                         # CI workflow and Dependabot configuration
+├── .mvn/wrapper/                    # Maven Wrapper config (pins the Maven version)
+├── mvnw                             # Maven Wrapper script (macOS / Linux)
+├── mvnw.cmd                         # Maven Wrapper script (Windows)
+├── pom.xml
+└── src
+    ├── main/java/com/topchiyski/helloworld
+    │   └── HelloWorld.java          # System under test
+    └── test/java/com/topchiyski/helloworld
+        └── HelloWorldTest.java      # ISTQB technique-driven tests
+```
+
+### Business rules under test
+
+Defined in [`HelloWorld.java`](src/main/java/com/topchiyski/helloworld/HelloWorld.java):
+
+| # | Rule | Behavior |
+| :--- | :--- | :--- |
+| 1 | **Default** | If `name` is `null` or blank, greet `"World"`. |
+| 2 | **Length** | A custom name must be **1 to 20 characters** long (after trimming leading/trailing spaces). |
+| 3 | **Style** | `isFormal = true` uses `"Good day"` instead of `"Hello"`.<br>`isShouting = true` converts the greeting to `UPPERCASE` and ends with `"!"` instead of `"."`. |
+| 4 | **State** | The greeter can be turned `ON` or `OFF`. Calling `greet()` while `OFF` throws an `IllegalStateException`. |
+
+### ISTQB traceability matrix
+
+Each test in [`HelloWorldTest.java`](src/test/java/com/topchiyski/helloworld/HelloWorldTest.java) maps to a CTFL technique. The syllabus also covers exploratory testing, checklist-based testing and collaboration-based approaches; those happen with people rather than in a unit test, so they are not coded here.
+
+| ISTQB Category | Technique | Test Method(s) | What It Verifies |
+| :--- | :--- | :--- | :--- |
+| **Black-Box** | Equivalence Partitioning (EP) | `testValidEquivalencePartitions()`<br>`testInvalidEquivalencePartition()` | Valid partitions (`null`, blank, normal name) and the invalid partition (>20 chars) |
+| **Black-Box** | Boundary Value Analysis (BVA) | `testValidBoundaryValues()`<br>`testInvalidUpperBoundaryValue()` | Exact edges of the length limit (`0`, `1`, `19`, `20`, and `21` characters) |
+| **Black-Box** | Decision Table Testing | `testDecisionTableRules()` | All 4 combinations of `isFormal` and `isShouting` via TestNG `@DataProvider` |
+| **Black-Box** | State Transition Testing | `testStateTransitions()`<br>`testStateSelfTransitions()` | Every valid transition (`ON -> OFF`, `OFF -> ON`, `ON -> ON`, `OFF -> OFF`) and blocked actions in the `OFF` state |
+| **White-Box** | Statement & Branch Coverage | `testFullBranchAndStatementCoverage()` | Every statement and `if/else` branch in `greetWithStyle()`; [JaCoCo](https://www.jacoco.org/jacoco/) measures 100% line and branch coverage of `HelloWorld` for the whole suite and fails the build below it |
+| **Experience-Based** | Error Guessing | `testErrorGuessingWhitespaceAndPadding()` | Padded whitespace (`"   Alice   "`) and trimming before length validation |
+
+## How it is tested
+
+Every push to `main` and every pull request runs the tests and the coverage gate on Linux and Windows. The build fails below 100% line and branch coverage of `HelloWorld`.
 
 After `verify`, open `target/site/jacoco/index.html` to see line and branch coverage of `HelloWorld`, line by line.
 
