@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/istqb-hello-world-banner.svg" width="100%" alt="istqb-hello-world: a lilac dumbbell in the shape of the letter H. Dead weight until you lift it."></p>
+
 # Testing "Hello, World!" with ISTQB CTFL & TestNG (Imperative Edition)
 
 [![CI](https://github.com/topchiyski/istqb-hello-world/actions/workflows/ci.yml/badge.svg)](https://github.com/topchiyski/istqb-hello-world/actions/workflows/ci.yml)
